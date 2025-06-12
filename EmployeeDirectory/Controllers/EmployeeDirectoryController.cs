@@ -18,8 +18,8 @@ namespace EmployeeDirectory.Controllers
         }
 
 
-        [HttpGet("GetAllAttendanceSources")]
-        public async Task<IActionResult> GetAllAttendanceSources()
+        [HttpGet("GetEmployeeDirectory")]
+        public async Task<IActionResult> GetEmployeeDirectory()
         {
             var result = await _mediator.Send(new GetEmployeedirectoryquery());
             return Ok(result);
@@ -27,8 +27,8 @@ namespace EmployeeDirectory.Controllers
 
 
         
-        [HttpGet("GetEmployeeById")]
-        public async Task<IActionResult> GetEmployeeById(Guid employeeId)
+        [HttpGet("GetEmployeeDirectoryById")]
+        public async Task<IActionResult> GetEmployeeDirectoryById(Guid employeeId)
         {
             var query = new Getemployeedirectorybyidquery { EmployeeId = employeeId };
             var result = await _mediator.Send(query);
