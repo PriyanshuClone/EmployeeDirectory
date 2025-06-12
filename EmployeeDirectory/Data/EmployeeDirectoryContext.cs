@@ -14,6 +14,8 @@ namespace EmployeeDirectory.Data
         public DbSet<EmployeeDesignation> EmployeeDesignations { get; set; }
         public DbSet<Employeedetails> Employeedetails { get; set; }
 
+        public DbSet<Company> Companies { get; set; }
+
 
 
     }
