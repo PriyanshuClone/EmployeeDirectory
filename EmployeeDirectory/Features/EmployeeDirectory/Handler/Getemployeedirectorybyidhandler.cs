@@ -31,6 +31,8 @@ namespace EmployeeDirectory.Features.EmployeeDirectory.Handler
                     .ThenInclude(e => e.CompanyBranch)
                 .Include(x => x.Employeedetails)
                     .ThenInclude(e => e.Contactdetails)
+                       .Include(x => x.Employeedetails)
+                    .ThenInclude(e => e.Company)
                     .FirstOrDefaultAsync(x => x.EmployeeId == request.EmployeeId, cancellationToken);
 
             return _mapper.Map<EmployeePersonalDetailFDto>(entities);
