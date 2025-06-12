@@ -185,6 +185,9 @@ namespace EmployeeDirectory.Migrations
                     b.Property<string>("EmployeePhoto")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
                     b.HasKey("EmployeePersonalDetailsId");
 
                     b.HasIndex("EmployeeId");
