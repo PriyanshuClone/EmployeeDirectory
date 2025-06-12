@@ -15,5 +15,8 @@ namespace EmployeeDirectory.Models
         public string? EmployeeDob { get; set; }
         public string? EmployeePhoto { get; set; }
 
+        public int Status { get; set; }
+
+
     }
 }
