@@ -35,6 +35,11 @@ namespace EmployeeDirectory.Models
         [ForeignKey(nameof(CompanyBranchId))]
         public CompanyBranch CompanyBranch { get; set; }
 
+
+        public Guid CompanyId { get; set; }
+        [ForeignKey(nameof(CompanyId))]
+        public Company Company { get; set; }
+
         public virtual ICollection<Contactdetails> Contactdetails { get; set; }
     }           
 

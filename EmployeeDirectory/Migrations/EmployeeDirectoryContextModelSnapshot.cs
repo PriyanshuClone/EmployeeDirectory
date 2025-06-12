@@ -22,6 +22,26 @@ namespace EmployeeDirectory.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
 
+            modelBuilder.Entity("EmployeeDirectory.Models.Company", b =>
+                {
+                    b.Property<Guid>("CompanyId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("CompanyId");
+
+                    b.Property<string>("CompanyCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CompanyName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("CompanyId");
+
+                    b.ToTable("Companies");
+                });
+
             modelBuilder.Entity("EmployeeDirectory.Models.CompanyBranch", b =>
                 {
                     b.Property<Guid>("CompanyBranchId")
@@ -106,6 +126,9 @@ namespace EmployeeDirectory.Migrations
                     b.Property<Guid>("CompanyBranchId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime?>("DateOfJoining")
                         .HasColumnType("datetime2");
 
@@ -135,6 +158,8 @@ namespace EmployeeDirectory.Migrations
                     b.HasKey("EmployeeId");
 
                     b.HasIndex("CompanyBranchId");
+
+                    b.HasIndex("CompanyId");
 
                     b.HasIndex("DepartmentId");
 
@@ -186,6 +211,12 @@ namespace EmployeeDirectory.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("EmployeeDirectory.Models.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("EmployeeDirectory.Models.Employeedepartment", "Employeedepartment")
                         .WithMany()
                         .HasForeignKey("DepartmentId")
@@ -201,6 +232,8 @@ namespace EmployeeDirectory.Migrations
                     b.HasOne("EmployeeDirectory.Models.Employeedetails", "Manager")
                         .WithMany()
                         .HasForeignKey("ManagerId");
+
+                    b.Navigation("Company");
 
                     b.Navigation("CompanyBranch");
 
