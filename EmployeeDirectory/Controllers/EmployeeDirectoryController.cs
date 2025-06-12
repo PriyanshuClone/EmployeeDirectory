@@ -24,5 +24,20 @@ namespace EmployeeDirectory.Controllers
             var result = await _mediator.Send(new GetEmployeedirectoryquery());
             return Ok(result);
         }
+
+
+        [HttpGet("GetEmployeeById")]
+        public async Task<IActionResult> GetEmployeeById(Guid employeeId)
+        {
+            var query = new Getemployeedirectorybyidquery { EmployeeId = employeeId };
+            var result = await _mediator.Send(query);
+
+            if (result == null)
+            {
+                return NotFound(new { message = "Employee not found" });
+            }
+
+            return Ok(result);
+        }
     }
 }
